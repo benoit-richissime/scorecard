@@ -4,330 +4,93 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Investment Scorecard — Richissime</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --rust: #C4663A;
-    --rust-light: #d4794f;
-    --brown: #3D1F0A;
-    --brown-mid: #5a3018;
-    --beige: #F5EDE0;
-    --beige-dark: #e8d9c5;
-    --beige-darker: #d5c4a8;
-    --white: #FDFAF6;
-    --text: #3D1F0A;
-    --text-muted: #7a5535;
-    --success: #1a6e4a;
-    --success-bg: #e8f5ee;
-    --warning: #8a5a00;
-    --warning-bg: #fef3d0;
-    --danger: #9b2a2a;
-    --danger-bg: #fdeaea;
-    --grade-a-plus: #0a5c38;
-    --grade-a: #1a6e4a;
-    --grade-b: #185090;
-    --grade-c: #8a5a00;
-    --grade-d: #8a3000;
-    --grade-f: #9b2a2a;
-  }
+:root {
+  --rust: #C4663A;
+  --brown: #3D1F0A;
+  --brown-mid: #5a3018;
+  --beige: #F5EDE0;
+  --beige-dark: #e8d9c5;
+  --beige-darker: #d5c4a8;
+  --white: #FDFAF6;
+  --text: #3D1F0A;
+  --text-muted: #7a5535;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Barlow',sans-serif;background:var(--beige);color:var(--text);min-height:100vh}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+header{background:var(--brown);padding:2.5rem 2rem 2rem;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-60px;right:-60px;width:260px;height:260px;border-radius:50%;background:var(--rust);opacity:.1}
+.header-inner{max-width:720px;margin:0 auto;position:relative;z-index:1}
+.brand{font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:.22em;color:var(--rust);text-transform:uppercase;margin-bottom:.5rem}
+header h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,7vw,3.8rem);color:var(--beige);letter-spacing:.04em;line-height:.95}
+header p{font-size:13px;color:var(--beige-darker);margin-top:.75rem;font-weight:300;max-width:480px;line-height:1.5}
 
-  body {
-    font-family: 'Barlow', sans-serif;
-    background: var(--beige);
-    color: var(--text);
-    min-height: 100vh;
-  }
+.main{max-width:720px;margin:0 auto;padding:2rem 1.5rem 5rem}
 
-  /* HEADER */
-  header {
-    background: var(--brown);
-    padding: 2rem 2rem 1.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-  header::before {
-    content: '';
-    position: absolute;
-    top: -40px; right: -40px;
-    width: 200px; height: 200px;
-    border-radius: 50%;
-    background: var(--rust);
-    opacity: .12;
-  }
-  .header-inner {
-    max-width: 760px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-  }
-  .brand {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 13px;
-    letter-spacing: .2em;
-    color: var(--rust);
-    text-transform: uppercase;
-    margin-bottom: .4rem;
-  }
-  header h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2rem, 6vw, 3.2rem);
-    color: var(--beige);
-    letter-spacing: .04em;
-    line-height: 1;
-  }
-  header p {
-    font-size: 13px;
-    color: var(--beige-darker);
-    margin-top: .5rem;
-    font-weight: 300;
-    letter-spacing: .02em;
-  }
+.score-sticky{background:var(--brown);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:2rem;display:flex;align-items:center;gap:1.25rem;position:sticky;top:10px;z-index:100;box-shadow:0 6px 32px rgba(61,31,10,.3)}
+.grade-badge{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:28px;flex-shrink:0;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:var(--beige);transition:all .35s}
+.score-body{flex:1;min-width:0}
+.score-pct-big{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--beige);line-height:1}
+.score-bar-track{height:3px;background:rgba(255,255,255,.12);border-radius:2px;margin:5px 0 4px}
+.score-bar-fill{height:100%;border-radius:2px;background:var(--rust);transition:width .5s cubic-bezier(.4,0,.2,1);width:0%}
+.score-verdict{font-size:12px;color:var(--beige-darker);font-weight:300}
+.score-progress{font-size:11px;color:rgba(245,237,224,.4);text-align:right;white-space:nowrap;font-weight:300}
 
-  /* LAYOUT */
-  .main {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem 4rem;
-  }
+.section-wrap{margin-bottom:2rem}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:.6rem}
+.section-tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 12px;border-radius:20px;background:var(--brown);color:var(--beige)}
+.section-tag.ops{background:var(--brown-mid)}
+.section-tag.sub{background:#8a2020}
 
-  /* SCORE CARD */
-  .score-sticky {
-    background: var(--brown);
-    border-radius: 12px;
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    position: sticky;
-    top: 12px;
-    z-index: 100;
-    box-shadow: 0 4px 24px rgba(61,31,10,.25);
-  }
-  .grade-badge {
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 32px;
-    flex-shrink: 0;
-    border: 2px solid rgba(255,255,255,.15);
-    background: rgba(255,255,255,.08);
-    color: var(--beige);
-    transition: all .3s;
-  }
-  .score-details { flex: 1; min-width: 0; }
-  .score-number {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.2rem;
-    color: var(--beige);
-    line-height: 1;
-  }
-  .score-number span {
-    font-size: 1rem;
-    color: var(--beige-darker);
-    font-family: 'Barlow', sans-serif;
-    font-weight: 300;
-    margin-left: 4px;
-  }
-  .score-bar-track {
-    height: 3px;
-    background: rgba(255,255,255,.15);
-    border-radius: 2px;
-    margin: 6px 0 4px;
-  }
-  .score-bar-fill {
-    height: 100%;
-    border-radius: 2px;
-    background: var(--rust);
-    transition: width .5s cubic-bezier(.4,0,.2,1);
-    width: 0%;
-  }
-  .score-verdict {
-    font-size: 12px;
-    color: var(--beige-darker);
-    font-weight: 300;
-  }
-  .score-meta {
-    display: flex;
-    gap: 1rem;
-    text-align: right;
-    flex-direction: column;
-    align-items: flex-end;
-  }
-  .score-pct {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.6rem;
-    color: var(--rust);
-    line-height: 1;
-  }
-  .score-pct-label {
-    font-size: 11px;
-    color: var(--beige-darker);
-    font-weight: 300;
-  }
+.section-explainer{background:rgba(61,31,10,.05);border-left:3px solid var(--beige-darker);border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:1rem}
+.section-explainer p{font-size:12px;color:var(--text-muted);line-height:1.6;font-weight:300}
+.section-explainer strong{font-weight:600;color:var(--text)}
 
-  /* MINI METRICS */
-  .metrics-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 2rem;
-  }
-  .metric-pill {
-    background: var(--white);
-    border: 1px solid var(--beige-darker);
-    border-radius: 8px;
-    padding: 10px 12px;
-    text-align: center;
-  }
-  .metric-pill-label {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-  }
-  .metric-pill-val {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--brown);
-  }
+.crit{background:var(--white);border:1px solid var(--beige-darker);border-radius:10px;padding:12px 14px;margin-bottom:5px;transition:border-color .2s}
+.crit:hover{border-color:var(--beige-dark)}
+.crit.is-sub{border-left:3px solid #c0392b}
+.crit-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;gap:8px}
+.crit-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--brown);letter-spacing:.01em}
+.crit-hint{font-size:11px;color:var(--text-muted);font-weight:300;margin-top:1px;line-height:1.4}
+.crit-weight{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;color:var(--text-muted);background:var(--beige);border:1px solid var(--beige-darker);border-radius:20px;padding:2px 9px;white-space:nowrap;flex-shrink:0}
+.crit-weight.w3{background:#fff3e8;border-color:var(--rust);color:var(--rust)}
+.crit-weight.w2{background:#fef8f0;border-color:#c8884a;color:#8a4a00}
 
-  /* SECTION */
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-  .section-tag {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    padding: 3px 10px;
-    border-radius: 20px;
-    background: var(--brown);
-    color: var(--beige);
-  }
-  .section-tag.ops { background: var(--brown-mid); }
-  .section-tag.sub { background: #9b2a2a; }
-  .section-max {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 300;
-  }
+.crit-explainer{font-size:11.5px;color:var(--text-muted);margin-bottom:9px;line-height:1.65;padding:8px 11px;background:var(--beige);border-radius:6px}
+.crit-explainer strong{font-weight:600;color:var(--brown)}
 
-  /* CRITERION */
-  .crit {
-    background: var(--white);
-    border: 1px solid var(--beige-darker);
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 6px;
-    transition: border-color .2s;
-  }
-  .crit:hover { border-color: var(--beige-dark); }
-  .crit.is-sub { border-left: 3px solid #c0392b; }
-  .crit-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 10px;
-    gap: 8px;
-  }
-  .crit-name {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--brown);
-    letter-spacing: .01em;
-  }
-  .crit-hint {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 300;
-    margin-top: 2px;
-  }
-  .crit-weight {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-muted);
-    background: var(--beige);
-    border: 1px solid var(--beige-darker);
-    border-radius: 20px;
-    padding: 2px 9px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .crit-weight.w3 { background: #fff3e8; border-color: var(--rust); color: var(--rust); }
-  .crit-weight.w2 { background: #fef8f0; border-color: #c8884a; color: #8a4a00; }
+.opts{display:grid;gap:5px}
+.opts-2{grid-template-columns:repeat(2,1fr)}
+.opts-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:500px){.opts-4{grid-template-columns:repeat(2,1fr)}}
+.opt{padding:7px 5px;font-size:11.5px;font-weight:400;border:1px solid var(--beige-darker);border-radius:7px;background:var(--beige);color:var(--text-muted);cursor:pointer;text-align:center;line-height:1.3;transition:all .15s;font-family:'Barlow',sans-serif}
+.opt:hover{border-color:var(--rust);color:var(--rust);background:#fff3ec}
+.opt.sel-0{background:#fdeaea;border-color:#c0392b;color:#9b2a2a;font-weight:600}
+.opt.sel-1{background:#fff3d0;border-color:#c8884a;color:#7a4000;font-weight:600}
+.opt.sel-2{background:#e8f0fc;border-color:#3a6abf;color:#1a3e80;font-weight:600}
+.opt.sel-3{background:#e4f5ec;border-color:#1a8a4a;color:#0a5c2e;font-weight:600}
+.opt.sel-sub0{background:#fdeaea;border-color:#c0392b;color:#9b2a2a;font-weight:600}
+.opt.sel-sub1{background:#e4f5ec;border-color:#1a8a4a;color:#0a5c2e;font-weight:600}
 
-  /* OPTIONS */
-  .opts {
-    display: grid;
-    gap: 5px;
-  }
-  .opts-2 { grid-template-columns: repeat(2, 1fr); }
-  .opts-4 { grid-template-columns: repeat(4, 1fr); }
-  @media(max-width: 480px) {
-    .opts-4 { grid-template-columns: repeat(2, 1fr); }
-  }
-  .opt {
-    padding: 7px 6px;
-    font-size: 12px;
-    font-weight: 400;
-    border: 1px solid var(--beige-darker);
-    border-radius: 7px;
-    background: var(--beige);
-    color: var(--text-muted);
-    cursor: pointer;
-    text-align: center;
-    line-height: 1.3;
-    transition: all .15s;
-  }
-  .opt:hover { border-color: var(--rust); color: var(--rust); background: #fff3ec; }
-  .opt.sel-0 { background: #fdeaea; border-color: #c0392b; color: #9b2a2a; font-weight: 500; }
-  .opt.sel-1 { background: #fff3d0; border-color: #c8884a; color: #7a4000; font-weight: 500; }
-  .opt.sel-2 { background: #e8f0fc; border-color: #3a6abf; color: #1a3e80; font-weight: 500; }
-  .opt.sel-3 { background: #e4f5ec; border-color: #1a8a4a; color: #0a5c2e; font-weight: 500; }
-  .opt.sel-sub0 { background: #fdeaea; border-color: #c0392b; color: #9b2a2a; font-weight: 500; }
-  .opt.sel-sub1 { background: #e4f5ec; border-color: #1a8a4a; color: #0a5c2e; font-weight: 500; }
+.benchmark-section{margin-top:2.5rem}
+.benchmark-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--brown);letter-spacing:.04em;margin-bottom:.25rem}
+.benchmark-sub{font-size:12px;color:var(--text-muted);font-weight:300;margin-bottom:1rem;line-height:1.5}
+.benchmark-grid{display:flex;flex-direction:column;gap:6px}
+.bench-row{background:var(--white);border:1px solid var(--beige-darker);border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:10px;transition:border-color .2s}
+.bench-row.hl{border-color:var(--rust);background:#fff8f4}
+.bench-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--brown);min-width:170px;flex-shrink:0}
+.bench-bar-wrap{flex:1;height:5px;background:var(--beige-dark);border-radius:3px;position:relative;overflow:visible}
+.bench-bar{height:100%;border-radius:3px;position:absolute;top:0;transition:all .5s ease}
+.bench-marker{position:absolute;top:-5px;width:3px;height:15px;background:var(--rust);border-radius:2px;transform:translateX(-50%);transition:left .5s ease;display:none}
+.bench-range{font-size:11px;color:var(--text-muted);font-weight:300;white-space:nowrap;min-width:68px;text-align:right}
+.bench-grade{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;min-width:48px;text-align:right}
 
-  .section-spacer { margin-top: 1.75rem; }
+.reset-btn{display:block;width:100%;margin-top:1.5rem;padding:12px;background:transparent;border:1px solid var(--beige-darker);border-radius:8px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--text-muted);cursor:pointer;letter-spacing:.04em;transition:all .2s}
+.reset-btn:hover{border-color:var(--rust);color:var(--rust)}
 
-  /* RESET BTN */
-  .reset-btn {
-    display: block;
-    width: 100%;
-    margin-top: 1.5rem;
-    padding: 12px;
-    background: transparent;
-    border: 1px solid var(--beige-darker);
-    border-radius: 8px;
-    font-family: 'Barlow', sans-serif;
-    font-size: 13px;
-    color: var(--text-muted);
-    cursor: pointer;
-    letter-spacing: .04em;
-  }
-  .reset-btn:hover { border-color: var(--rust); color: var(--rust); }
-
-  /* FOOTER */
-  footer {
-    text-align: center;
-    font-size: 11px;
-    color: var(--text-muted);
-    padding: 2rem;
-    letter-spacing: .05em;
-    font-weight: 300;
-  }
+footer{text-align:center;font-size:11px;color:var(--text-muted);padding:2rem;letter-spacing:.05em;font-weight:300}
 </style>
 </head>
 <body>
@@ -335,398 +98,415 @@
 <header>
   <div class="header-inner">
     <div class="brand">Richissime — Outil d'analyse</div>
-    <h1>Investment Scorecard</h1>
-    <p>Évalue la pertinence d'un investissement sur 14 critères pondérés</p>
+    <h1>Investment<br>Scorecard</h1>
+    <p>Évalue la pertinence d'un investissement sur 13 critères pondérés. Le score se met à jour en temps réel.</p>
   </div>
 </header>
 
 <div class="main">
 
-  <!-- STICKY SCORE -->
   <div class="score-sticky">
     <div class="grade-badge" id="grade-badge">--</div>
-    <div class="score-details">
-      <div class="score-number" id="score-num">-- <span>/ 51 pts</span></div>
+    <div class="score-body">
+      <div class="score-pct-big" id="score-pct">--%</div>
       <div class="score-bar-track"><div class="score-bar-fill" id="score-bar"></div></div>
-      <div class="score-verdict" id="score-verdict">Remplis tous les critères</div>
+      <div class="score-verdict" id="score-verdict">Complète tous les critères pour obtenir ton score</div>
     </div>
-    <div class="score-meta">
-      <div class="score-pct" id="score-pct">--%</div>
-      <div class="score-pct-label">Score</div>
-    </div>
-  </div>
-
-  <!-- MINI METRICS -->
-  <div class="metrics-row">
-    <div class="metric-pill">
-      <div class="metric-pill-label">Baseline</div>
-      <div class="metric-pill-val" id="m-base">-- / 15</div>
-    </div>
-    <div class="metric-pill">
-      <div class="metric-pill-label">Value Adders</div>
-      <div class="metric-pill-val" id="m-adders">-- / 36</div>
-    </div>
-    <div class="metric-pill">
-      <div class="metric-pill-label">Substractors</div>
-      <div class="metric-pill-val" id="m-sub">-- / 3</div>
-    </div>
+    <div class="score-progress" id="score-progress">0 / 13</div>
   </div>
 
   <!-- BASELINE -->
-  <div class="section-header">
-    <span class="section-tag">Baseline</span>
-    <span class="section-max">15 pts max</span>
-  </div>
+  <div class="section-wrap">
+    <div class="section-header"><span class="section-tag">Baseline</span></div>
+    <div class="section-explainer">
+      <p>Les critères Baseline définissent le <strong>socle de rentabilité et de risque</strong>. Ce sont les deux questions fondamentales : est-ce que ça rapporte suffisamment, et est-ce que le risque est maîtrisé ? Ils sont pondérés plus fortement car sans un TRI solide et un risque acceptable, aucune qualité opérationnelle ne compense.</p>
+    </div>
 
-  <div class="crit" id="crit-tri">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">TRI Projet</div>
-        <div class="crit-hint">Taux de rendement interne estimé</div>
+    <div class="crit">
+      <div class="crit-header">
+        <div><div class="crit-name">TRI Projet</div><div class="crit-hint">Taux de Rendement Interne estimé sur la durée totale</div></div>
+        <div class="crit-weight w3">×3</div>
       </div>
-      <div class="crit-weight w3">×3</div>
+      <div class="crit-explainer">
+        Le TRI mesure la rentabilité réelle de ton capital, en tenant compte du temps et des flux. Un TRI de 7% signifie que chaque euro investi croît en moyenne de 7% par an sur toute la durée. <em>Un calculateur TRI dédié est disponible séparément.</em>
+      </div>
+      <div class="opts opts-4">
+        <button class="opt" data-id="tri" onclick="sel('tri',0,0)">0 — &lt; 3%</button>
+        <button class="opt" data-id="tri" onclick="sel('tri',1,0)">1 — 3 à 5%</button>
+        <button class="opt" data-id="tri" onclick="sel('tri',2,0)">2 — 5 à 7%</button>
+        <button class="opt" data-id="tri" onclick="sel('tri',3,0)">3 — &gt; 7%</button>
+      </div>
     </div>
-    <div class="opts opts-4">
-      <button class="opt" data-id="tri" data-val="0" onclick="select('tri',0,false)">&lt; 3%</button>
-      <button class="opt" data-id="tri" data-val="1" onclick="select('tri',1,false)">3% – 5%</button>
-      <button class="opt" data-id="tri" data-val="2" onclick="select('tri',2,false)">5% – 7%</button>
-      <button class="opt" data-id="tri" data-val="3" onclick="select('tri',3,false)">&gt; 7%</button>
-    </div>
-  </div>
 
-  <div class="crit" id="crit-risque">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">Risque / Volatilité</div>
-        <div class="crit-hint">Volatilité annuelle estimée de l'actif</div>
+    <div class="crit">
+      <div class="crit-header">
+        <div><div class="crit-name">Risque / Volatilité</div><div class="crit-hint">Amplitude maximale de variation de valeur sur 1 an</div></div>
+        <div class="crit-weight w2">×2</div>
       </div>
-      <div class="crit-weight w2">×2</div>
-    </div>
-    <div class="opts opts-4">
-      <button class="opt" data-id="risque" data-val="0" onclick="select('risque',0,false)">50-100% / an</button>
-      <button class="opt" data-id="risque" data-val="1" onclick="select('risque',1,false)">25-50% / an</button>
-      <button class="opt" data-id="risque" data-val="2" onclick="select('risque',2,false)">10-25% / an</button>
-      <button class="opt" data-id="risque" data-val="3" onclick="select('risque',3,false)">&lt; 10% / an</button>
+      <div class="crit-explainer">
+        <strong>0 — Très élevé (50-100%/an) :</strong> cryptomonnaies, actifs très spéculatifs.<br>
+        <strong>1 — Élevé (25-50%/an) :</strong> actions individuelles, crowdfunding non garanti.<br>
+        <strong>2 — Modéré (10-25%/an) :</strong> immo locatif classique, laverie établie, fonds diversifiés.<br>
+        <strong>3 — Faible (&lt;10%/an) :</strong> obligations souveraines, livret, actifs à revenus garantis.
+      </div>
+      <div class="opts opts-4">
+        <button class="opt" data-id="risque" onclick="sel('risque',0,0)">0 — 50-100%</button>
+        <button class="opt" data-id="risque" onclick="sel('risque',1,0)">1 — 25-50%</button>
+        <button class="opt" data-id="risque" onclick="sel('risque',2,0)">2 — 10-25%</button>
+        <button class="opt" data-id="risque" onclick="sel('risque',3,0)">3 — &lt; 10%</button>
+      </div>
     </div>
   </div>
 
   <!-- VALUE ADDERS -->
-  <div class="section-header section-spacer">
-    <span class="section-tag ops">Value Adders</span>
-    <span class="section-max">36 pts max</span>
-  </div>
+  <div class="section-wrap">
+    <div class="section-header"><span class="section-tag ops">Value Adders</span></div>
+    <div class="section-explainer">
+      <p>Les Value Adders mesurent <strong>la qualité structurelle de l'investissement</strong> au-delà du rendement brut. Un bon actif n'est pas seulement rentable : il est leverageable, liquide, générateur de cashflow, contrôlable et capable de croître. Ces critères différencient un actif qui travaille pour toi d'un actif qui te demande du temps et du capital sans retour structurel.</p>
+    </div>
 
-  <div class="crit" id="crit-levier">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">Levier Financier</div>
-        <div class="crit-hint">Ratio dette / fonds propres possible</div>
+    <div class="crit">
+      <div class="crit-header">
+        <div><div class="crit-name">Levier Financier</div><div class="crit-hint">Capacité à financer l'actif par la dette bancaire</div></div>
+        <div class="crit-weight w2">×2</div>
       </div>
-      <div class="crit-weight w2">×2</div>
-    </div>
-    <div class="opts opts-4">
-      <button class="opt" data-id="levier" data-val="0" onclick="select('levier',0,false)">0</button>
-      <button class="opt" data-id="levier" data-val="1" onclick="select('levier',1,false)">1 – 2</button>
-      <button class="opt" data-id="levier" data-val="2" onclick="select('levier',2,false)">2 – 3</button>
-      <button class="opt" data-id="levier" data-val="3" onclick="select('levier',3,false)">&gt; 3</button>
-    </div>
-  </div>
-
-  <div class="crit" id="crit-liquidite">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">Liquidité</div>
-        <div class="crit-hint">Délai pour sortir de l'investissement</div>
+      <div class="crit-explainer">
+        <strong>0 — Nul :</strong> 100% fonds propres obligatoires. Ex : bourse au comptant, livret, crypto.<br>
+        <strong>1 — Faible (×1-2) :</strong> crédit partiel possible. Ex : 50k€ propres + 50k€ empruntés.<br>
+        <strong>2 — Modéré (×2-3) :</strong> crédit pro standard. Ex : 30k€ apport pour 90k€ d'actif (laverie, local commercial).<br>
+        <strong>3 — Fort (&gt;×3) :</strong> financement immobilier classique. Ex : 20k€ apport pour 100k€ d'actif.
       </div>
-      <div class="crit-weight w2">×2</div>
-    </div>
-    <div class="opts opts-4">
-      <button class="opt" data-id="liquidite" data-val="0" onclick="select('liquidite',0,false)">&gt; 6 mois</button>
-      <button class="opt" data-id="liquidite" data-val="1" onclick="select('liquidite',1,false)">3 – 6 mois</button>
-      <button class="opt" data-id="liquidite" data-val="2" onclick="select('liquidite',2,false)">1 – 3 mois</button>
-      <button class="opt" data-id="liquidite" data-val="3" onclick="select('liquidite',3,false)">&lt; 1 mois</button>
-    </div>
-  </div>
-
-  <div class="crit" id="crit-cashflow">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">Cashflow</div>
-        <div class="crit-hint">% du montant total du projet</div>
+      <div class="opts opts-4">
+        <button class="opt" data-id="levier" onclick="sel('levier',0,0)">0 — Nul</button>
+        <button class="opt" data-id="levier" onclick="sel('levier',1,0)">1 — Faible ×1-2</button>
+        <button class="opt" data-id="levier" onclick="sel('levier',2,0)">2 — Modéré ×2-3</button>
+        <button class="opt" data-id="levier" onclick="sel('levier',3,0)">3 — Fort &gt;×3</button>
       </div>
-      <div class="crit-weight w2">×2</div>
     </div>
-    <div class="opts opts-4">
-      <button class="opt" data-id="cashflow" data-val="0" onclick="select('cashflow',0,false)">&lt; 0% projet</button>
-      <button class="opt" data-id="cashflow" data-val="1" onclick="select('cashflow',1,false)">0 – 2% projet</button>
-      <button class="opt" data-id="cashflow" data-val="2" onclick="select('cashflow',2,false)">2 – 5% projet</button>
-      <button class="opt" data-id="cashflow" data-val="3" onclick="select('cashflow',3,false)">&gt; 5% projet</button>
-    </div>
-  </div>
 
-  <div class="crit" id="crit-payback">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">Payback sur cash</div>
-        <div class="crit-hint">Délai de récupération du capital investi</div>
+    <div class="crit">
+      <div class="crit-header">
+        <div><div class="crit-name">Liquidité</div><div class="crit-hint">Délai pour récupérer son capital en cas de besoin</div></div>
+        <div class="crit-weight w2">×2</div>
       </div>
-      <div class="crit-weight">×1</div>
-    </div>
-    <div class="opts opts-4">
-      <button class="opt" data-id="payback" data-val="0" onclick="select('payback',0,false)">&gt; 7 ans</button>
-      <button class="opt" data-id="payback" data-val="1" onclick="select('payback',1,false)">3 – 7 ans</button>
-      <button class="opt" data-id="payback" data-val="2" onclick="select('payback',2,false)">1 – 3 ans</button>
-      <button class="opt" data-id="payback" data-val="3" onclick="select('payback',3,false)">&lt; 1 an</button>
-    </div>
-  </div>
-
-  <div class="crit" id="crit-growth">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">Revenue Growth</div>
-        <div class="crit-hint">Croissance annuelle possible des revenus</div>
+      <div class="crit-explainer">
+        <strong>0 — Très illiquide (&gt;6 mois) :</strong> immo locatif occupé, private equity, parts de SCI.<br>
+        <strong>1 — Illiquide (3-6 mois) :</strong> SCPI secondaire, fonds immobiliers, commerce en vente.<br>
+        <strong>2 — Semi-liquide (1-3 mois) :</strong> SCPI primaire, cession de fonds de commerce rapide.<br>
+        <strong>3 — Liquide (&lt;1 mois) :</strong> ETF, actions cotées, livret bancaire.
       </div>
-      <div class="crit-weight">×1</div>
-    </div>
-    <div class="opts opts-4">
-      <button class="opt" data-id="growth" data-val="0" onclick="select('growth',0,false)">0 – 5% / an</button>
-      <button class="opt" data-id="growth" data-val="1" onclick="select('growth',1,false)">5 – 10% / an</button>
-      <button class="opt" data-id="growth" data-val="2" onclick="select('growth',2,false)">10 – 30% / an</button>
-      <button class="opt" data-id="growth" data-val="3" onclick="select('growth',3,false)">&gt; 30% / an</button>
-    </div>
-  </div>
-
-  <div class="crit" id="crit-controle">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">Contrôle</div>
-        <div class="crit-hint">Maîtrise des décisions sur l'actif (ex: SCPI = 0)</div>
+      <div class="opts opts-4">
+        <button class="opt" data-id="liquidite" onclick="sel('liquidite',0,0)">0 — &gt; 6 mois</button>
+        <button class="opt" data-id="liquidite" onclick="sel('liquidite',1,0)">1 — 3-6 mois</button>
+        <button class="opt" data-id="liquidite" onclick="sel('liquidite',2,0)">2 — 1-3 mois</button>
+        <button class="opt" data-id="liquidite" onclick="sel('liquidite',3,0)">3 — &lt; 1 mois</button>
       </div>
-      <div class="crit-weight">×1</div>
     </div>
-    <div class="opts opts-4">
-      <button class="opt" data-id="controle" data-val="0" onclick="select('controle',0,false)">Aucun</button>
-      <button class="opt" data-id="controle" data-val="1" onclick="select('controle',1,false)">Limité</button>
-      <button class="opt" data-id="controle" data-val="2" onclick="select('controle',2,false)">Partiel</button>
-      <button class="opt" data-id="controle" data-val="3" onclick="select('controle',3,false)">Total</button>
-    </div>
-  </div>
 
-  <div class="crit" id="crit-passivite">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">Passivité</div>
-        <div class="crit-hint">Niveau d'implication opérationnelle requise</div>
+    <div class="crit">
+      <div class="crit-header">
+        <div><div class="crit-name">Cashflow Net</div><div class="crit-hint">Liquidités générées chaque année, en % du montant total investi</div></div>
+        <div class="crit-weight w2">×2</div>
       </div>
-      <div class="crit-weight">×1</div>
-    </div>
-    <div class="opts opts-4">
-      <button class="opt" data-id="passivite" data-val="0" onclick="select('passivite',0,false)">Aucune</button>
-      <button class="opt" data-id="passivite" data-val="1" onclick="select('passivite',1,false)">Faible</button>
-      <button class="opt" data-id="passivite" data-val="2" onclick="select('passivite',2,false)">Partielle</button>
-      <button class="opt" data-id="passivite" data-val="3" onclick="select('passivite',3,false)">Totale</button>
-    </div>
-  </div>
-
-  <div class="crit" id="crit-barriere">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">Barrière à l'entrée</div>
-        <div class="crit-hint">Difficulté pour un concurrent de répliquer</div>
+      <div class="crit-explainer">
+        <strong>0 — Négatif :</strong> l'investissement te coûte chaque mois. Ex : immo avec crédit supérieur aux loyers.<br>
+        <strong>1 — 0 à 2% :</strong> cashflow symbolique ou neutre. Ex : immo autofinancé sans excédent réel.<br>
+        <strong>2 — 2 à 5% :</strong> cashflow positif réel. Ex : laverie bien positionnée, immo avec bon rendement brut.<br>
+        <strong>3 — &gt;5% :</strong> cashflow fort. Ex : immo court terme optimisé, laverie à fort taux d'occupation.
       </div>
-      <div class="crit-weight">×1</div>
-    </div>
-    <div class="opts opts-4">
-      <button class="opt" data-id="barriere" data-val="0" onclick="select('barriere',0,false)">Aucune</button>
-      <button class="opt" data-id="barriere" data-val="1" onclick="select('barriere',1,false)">Limitée</button>
-      <button class="opt" data-id="barriere" data-val="2" onclick="select('barriere',2,false)">Partielle</button>
-      <button class="opt" data-id="barriere" data-val="3" onclick="select('barriere',3,false)">Totale</button>
-    </div>
-  </div>
-
-  <div class="crit" id="crit-duree">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">Durée d'investissement</div>
-        <div class="crit-hint">Horizon avant liquidation complète</div>
+      <div class="opts opts-4">
+        <button class="opt" data-id="cashflow" onclick="sel('cashflow',0,0)">0 — Négatif</button>
+        <button class="opt" data-id="cashflow" onclick="sel('cashflow',1,0)">1 — 0-2%</button>
+        <button class="opt" data-id="cashflow" onclick="sel('cashflow',2,0)">2 — 2-5%</button>
+        <button class="opt" data-id="cashflow" onclick="sel('cashflow',3,0)">3 — &gt; 5%</button>
       </div>
-      <div class="crit-weight">×1</div>
     </div>
-    <div class="opts opts-4">
-      <button class="opt" data-id="duree" data-val="0" onclick="select('duree',0,false)">&gt; 10 ans</button>
-      <button class="opt" data-id="duree" data-val="1" onclick="select('duree',1,false)">5 – 10 ans</button>
-      <button class="opt" data-id="duree" data-val="2" onclick="select('duree',2,false)">2 – 5 ans</button>
-      <button class="opt" data-id="duree" data-val="3" onclick="select('duree',3,false)">&lt; 2 ans</button>
-    </div>
-  </div>
 
-  <!-- VALUE SUBSTRACTORS -->
-  <div class="section-header section-spacer">
-    <span class="section-tag sub">Value Substractors</span>
-    <span class="section-max">−3 pts max</span>
-  </div>
-
-  <div class="crit is-sub" id="crit-etat">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">Dépendance à l'état</div>
-        <div class="crit-hint">Régime fiscal, subvention ou cadre juridique fragile</div>
+    <div class="crit">
+      <div class="crit-header">
+        <div><div class="crit-name">Revenue Growth</div><div class="crit-hint">Capacité à augmenter les revenus dans le temps</div></div>
+        <div class="crit-weight">×1</div>
       </div>
-      <div class="crit-weight">malus</div>
-    </div>
-    <div class="opts opts-2">
-      <button class="opt" data-id="etat" data-val="0" onclick="select('etat',0,true)">OUI — Dépendant (−1)</button>
-      <button class="opt" data-id="etat" data-val="1" onclick="select('etat',1,true)">NON — Indépendant</button>
-    </div>
-  </div>
-
-  <div class="crit is-sub" id="crit-acteur">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">Dépendance à un acteur</div>
-        <div class="crit-hint">Single channel risk — une seule plateforme ou source</div>
+      <div class="crit-explainer">
+        <strong>0 — 0 à 5%/an :</strong> revenus quasi fixes. Ex : loyer nu encadré, livret à taux réglementé.<br>
+        <strong>1 — 5 à 10%/an :</strong> légère progression possible. Ex : immo avec renégociation au renouvellement.<br>
+        <strong>2 — 10 à 30%/an :</strong> croissance réelle actionnable. Ex : laverie avec marketing actif, Airbnb optimisé.<br>
+        <strong>3 — &gt;30%/an :</strong> fort potentiel. Ex : actif sous-exploité en phase de montée en charge.
       </div>
-      <div class="crit-weight">malus</div>
-    </div>
-    <div class="opts opts-2">
-      <button class="opt" data-id="acteur" data-val="0" onclick="select('acteur',0,true)">OUI — Dépendant (−1)</button>
-      <button class="opt" data-id="acteur" data-val="1" onclick="select('acteur',1,true)">NON — Diversifié</button>
-    </div>
-  </div>
-
-  <div class="crit is-sub" id="crit-marche">
-    <div class="crit-header">
-      <div>
-        <div class="crit-name">Risque de marché</div>
-        <div class="crit-hint">Opportunité refermable ou marché très exposé</div>
+      <div class="opts opts-4">
+        <button class="opt" data-id="growth" onclick="sel('growth',0,0)">0 — 0-5%/an</button>
+        <button class="opt" data-id="growth" onclick="sel('growth',1,0)">1 — 5-10%/an</button>
+        <button class="opt" data-id="growth" onclick="sel('growth',2,0)">2 — 10-30%/an</button>
+        <button class="opt" data-id="growth" onclick="sel('growth',3,0)">3 — &gt; 30%/an</button>
       </div>
-      <div class="crit-weight">malus</div>
     </div>
-    <div class="opts opts-2">
-      <button class="opt" data-id="marche" data-val="0" onclick="select('marche',0,true)">OUI — Exposé (−1)</button>
-      <button class="opt" data-id="marche" data-val="1" onclick="select('marche',1,true)">NON — Résilient</button>
+
+    <div class="crit">
+      <div class="crit-header">
+        <div><div class="crit-name">Contrôle</div><div class="crit-hint">Degré de maîtrise des décisions sur l'actif</div></div>
+        <div class="crit-weight">×1</div>
+      </div>
+      <div class="crit-explainer">
+        <strong>0 — Aucun :</strong> tu ne décides de rien. Ex : SCPI (pas de choix du locataire, pas de travaux, pas de vente individuelle).<br>
+        <strong>1 — Limité :</strong> quelques décisions accessoires. Ex : immo nu avec locataire en place, bail commercial long terme.<br>
+        <strong>2 — Partiel :</strong> tu contrôles l'essentiel mais pas tout. Ex : immo géré par agence, franchise.<br>
+        <strong>3 — Total :</strong> toutes les décisions t'appartiennent. Ex : laverie en propre, immo en gestion directe.
+      </div>
+      <div class="opts opts-4">
+        <button class="opt" data-id="controle" onclick="sel('controle',0,0)">0 — Aucun</button>
+        <button class="opt" data-id="controle" onclick="sel('controle',1,0)">1 — Limité</button>
+        <button class="opt" data-id="controle" onclick="sel('controle',2,0)">2 — Partiel</button>
+        <button class="opt" data-id="controle" onclick="sel('controle',3,0)">3 — Total</button>
+      </div>
+    </div>
+
+    <div class="crit">
+      <div class="crit-header">
+        <div><div class="crit-name">Passivité</div><div class="crit-hint">Temps de gestion opérationnelle requis</div></div>
+        <div class="crit-weight">×1</div>
+      </div>
+      <div class="crit-explainer">
+        <strong>0 — Nulle :</strong> l'actif dépend entièrement de ta présence. Ex : commerce que tu opères toi-même.<br>
+        <strong>1 — Faible :</strong> quelques heures par semaine. Ex : immo locatif en gestion directe, suivi de travaux.<br>
+        <strong>2 — Partielle :</strong> quelques heures par mois, déléguée en grande partie. Ex : laverie avec technicien, immo avec agence.<br>
+        <strong>3 — Totale :</strong> zéro intervention requise. Ex : ETF, SCPI, livret bancaire.
+      </div>
+      <div class="opts opts-4">
+        <button class="opt" data-id="passivite" onclick="sel('passivite',0,0)">0 — Nulle</button>
+        <button class="opt" data-id="passivite" onclick="sel('passivite',1,0)">1 — Faible</button>
+        <button class="opt" data-id="passivite" onclick="sel('passivite',2,0)">2 — Partielle</button>
+        <button class="opt" data-id="passivite" onclick="sel('passivite',3,0)">3 — Totale</button>
+      </div>
+    </div>
+
+    <div class="crit">
+      <div class="crit-header">
+        <div><div class="crit-name">Barrière à l'entrée</div><div class="crit-hint">Difficulté pour un concurrent de répliquer le même actif</div></div>
+        <div class="crit-weight">×1</div>
+      </div>
+      <div class="crit-explainer">
+        <strong>0 — Aucune :</strong> n'importe qui peut répliquer sans contrainte. Ex : chambre meublée standard, livret.<br>
+        <strong>1 — Limitée :</strong> quelques obstacles contournables. Ex : local commercial en zone concurrentielle.<br>
+        <strong>2 — Partielle :</strong> capital, autorisation ou emplacement nécessaires. Ex : laverie en zone semi-captive.<br>
+        <strong>3 — Totale :</strong> position quasi impossible à répliquer. Ex : monopole de zone, autorisation exclusive.
+      </div>
+      <div class="opts opts-4">
+        <button class="opt" data-id="barriere" onclick="sel('barriere',0,0)">0 — Aucune</button>
+        <button class="opt" data-id="barriere" onclick="sel('barriere',1,0)">1 — Limitée</button>
+        <button class="opt" data-id="barriere" onclick="sel('barriere',2,0)">2 — Partielle</button>
+        <button class="opt" data-id="barriere" onclick="sel('barriere',3,0)">3 — Totale</button>
+      </div>
+    </div>
+
+    <div class="crit">
+      <div class="crit-header">
+        <div><div class="crit-name">Durée d'investissement</div><div class="crit-hint">Horizon avant liquidation complète de l'actif</div></div>
+        <div class="crit-weight">×1</div>
+      </div>
+      <div class="crit-explainer">
+        <strong>0 — &gt;10 ans :</strong> capital immobilisé très longtemps. Ex : forêt, viager, private equity fermé, SCPI longue durée.<br>
+        <strong>1 — 5 à 10 ans :</strong> horizon long. Ex : immo locatif avec crédit sur 20 ans, SCPI.<br>
+        <strong>2 — 2 à 5 ans :</strong> horizon moyen. Ex : laverie avec objectif de revente, immo à rénover et céder.<br>
+        <strong>3 — &lt;2 ans :</strong> capital récupérable rapidement. Ex : opération marchande courte, ETF court terme.
+      </div>
+      <div class="opts opts-4">
+        <button class="opt" data-id="duree" onclick="sel('duree',0,0)">0 — &gt; 10 ans</button>
+        <button class="opt" data-id="duree" onclick="sel('duree',1,0)">1 — 5-10 ans</button>
+        <button class="opt" data-id="duree" onclick="sel('duree',2,0)">2 — 2-5 ans</button>
+        <button class="opt" data-id="duree" onclick="sel('duree',3,0)">3 — &lt; 2 ans</button>
+      </div>
     </div>
   </div>
 
-  <button class="reset-btn" onclick="resetAll()">Réinitialiser la scorecard</button>
+  <!-- SUBSTRACTORS -->
+  <div class="section-wrap">
+    <div class="section-header"><span class="section-tag sub">Value Substractors</span></div>
+    <div class="section-explainer">
+      <p>Les Substractors sont des <strong>signaux d'alerte structurels</strong>. Chaque OUI retire 1 point au score final. Ils signalent une fragilité externe hors de ton contrôle. Un actif avec 3 substractors actifs dépend entièrement de facteurs extérieurs : état, plateforme unique ou fenêtre de marché. Ces points ne détruisent pas un bon investissement mais indiquent un risque résiduel systémique.</p>
+    </div>
 
+    <div class="crit is-sub">
+      <div class="crit-header">
+        <div><div class="crit-name">Dépendance à l'état</div><div class="crit-hint">L'actif repose sur un régime fiscal, une subvention ou un cadre juridique fragile</div></div>
+        <div class="crit-weight">malus −1</div>
+      </div>
+      <div class="crit-explainer">
+        <strong>OUI :</strong> Ex : investissement Pinel, meublé tourisme sous arrêté municipal, Malraux, crowd funding d'état, défiscalisation conditionée. Un changement de loi peut effondrer la rentabilité du jour au lendemain.<br>
+        <strong>NON :</strong> rentabilité structurelle indépendante du cadre fiscal. Ex : laverie, immo nu au rendement, ETF.
+      </div>
+      <div class="opts opts-2">
+        <button class="opt" data-id="etat" onclick="sel('etat',0,1)">OUI — Dépendant (−1 pt)</button>
+        <button class="opt" data-id="etat" onclick="sel('etat',1,1)">NON — Indépendant</button>
+      </div>
+    </div>
+
+    <div class="crit is-sub">
+      <div class="crit-header">
+        <div><div class="crit-name">Dépendance à un acteur</div><div class="crit-hint">Les revenus reposent sur une seule plateforme ou un seul client</div></div>
+        <div class="crit-weight">malus −1</div>
+      </div>
+      <div class="crit-explainer">
+        <strong>OUI :</strong> Ex : Airbnb only (si la plateforme te bannit ou change ses règles, revenu à zéro), e-commerce sur Amazon unique, locataire unique sur bail précaire.<br>
+        <strong>NON :</strong> revenus multi-sources ou indépendants d'une plateforme tierce. Ex : laverie en accès libre, immo locatif nu, ETF.
+      </div>
+      <div class="opts opts-2">
+        <button class="opt" data-id="acteur" onclick="sel('acteur',0,1)">OUI — Dépendant (−1 pt)</button>
+        <button class="opt" data-id="acteur" onclick="sel('acteur',1,1)">NON — Diversifié</button>
+      </div>
+    </div>
+
+    <div class="crit is-sub">
+      <div class="crit-header">
+        <div><div class="crit-name">Risque de marché</div><div class="crit-hint">L'opportunité repose sur une fenêtre de marché qui peut se refermer</div></div>
+        <div class="crit-weight">malus −1</div>
+      </div>
+      <div class="crit-explainer">
+        <strong>OUI :</strong> Ex : actif dans une zone en bulle, rentabilité dépendante d'un contexte de taux bas, grant conditionné à un appel d'offres annuel, marché émergent très exposé.<br>
+        <strong>NON :</strong> rentabilité structurelle indépendante d'un cycle. Ex : laverie dans une zone dense et stable, immo locatif dans une ville universitaire, livret.
+      </div>
+      <div class="opts opts-2">
+        <button class="opt" data-id="marche" onclick="sel('marche',0,1)">OUI — Exposé (−1 pt)</button>
+        <button class="opt" data-id="marche" onclick="sel('marche',1,1)">NON — Résilient</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BENCHMARKS -->
+  <div class="benchmark-section">
+    <div class="benchmark-title">Benchmarks par classe d'actif</div>
+    <div class="benchmark-sub">Score typique constaté pour chaque type d'investissement selon cette grille. Le trait rouge indique ton score actuel.</div>
+    <div class="benchmark-grid" id="bench-grid"></div>
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">↺ Réinitialiser la scorecard</button>
 </div>
 
 <footer>Richissime © 2025 — Outil interne d'analyse d'investissement</footer>
 
 <script>
-const CRITERIA = {
-  tri:       { w: 3, type: 'base' },
-  risque:    { w: 2, type: 'base' },
-  levier:    { w: 2, type: 'adder' },
-  liquidite: { w: 2, type: 'adder' },
-  cashflow:  { w: 2, type: 'adder' },
-  payback:   { w: 1, type: 'adder' },
-  growth:    { w: 1, type: 'adder' },
-  controle:  { w: 1, type: 'adder' },
-  passivite: { w: 1, type: 'adder' },
-  barriere:  { w: 1, type: 'adder' },
-  duree:     { w: 1, type: 'adder' },
-  etat:      { w: 1, type: 'sub' },
-  acteur:    { w: 1, type: 'sub' },
-  marche:    { w: 1, type: 'sub' },
+const C = {
+  tri:       {w:3, s:0},
+  risque:    {w:2, s:0},
+  levier:    {w:2, s:0},
+  liquidite: {w:2, s:0},
+  cashflow:  {w:2, s:0},
+  growth:    {w:1, s:0},
+  controle:  {w:1, s:0},
+  passivite: {w:1, s:0},
+  barriere:  {w:1, s:0},
+  duree:     {w:1, s:0},
+  etat:      {w:1, s:1},
+  acteur:    {w:1, s:1},
+  marche:    {w:1, s:1},
 };
-
-// Max points: base = (3+2)*3 = 15, adders = (2+2+2+1+1+1+1+1+1)*3 = 36, total pos = 51
-// Substractors: each OUI = -1 (value 0 = OUI, value 1 = NON so contribution = val*1, max=3)
-const MAX_TOTAL = 51;
-
+// max = (3+2)*3 + (2+2+2+1+1+1+1+1)*3 + 3 = 15+33+3 = 51
+const MAX = 51;
 const scores = {};
-Object.keys(CRITERIA).forEach(k => scores[k] = null);
+Object.keys(C).forEach(k => scores[k] = null);
 
-function getGrade(pct) {
-  if (pct >= 90) return { g: 'A+', color: '#0a5c38' };
-  if (pct >= 78) return { g: 'A',  color: '#1a6e4a' };
-  if (pct >= 65) return { g: 'B',  color: '#185090' };
-  if (pct >= 50) return { g: 'C',  color: '#8a5a00' };
-  if (pct >= 35) return { g: 'D',  color: '#8a3000' };
-  return               { g: 'F',  color: '#9b2a2a' };
+const BENCHMARKS = [
+  {name:'Laverie / Carwash',         min:65, max:78, color:'#C4663A'},
+  {name:'Immo locatif long terme',   min:52, max:65, color:'#7a9e3a'},
+  {name:'Immo court terme (Airbnb)', min:55, max:70, color:'#3a8a9e'},
+  {name:'SCPI',                      min:38, max:50, color:'#9e7a3a'},
+  {name:'Bourse / ETF',              min:60, max:75, color:'#3a5c9e'},
+  {name:'Private Equity',            min:50, max:68, color:'#7a3a9e'},
+  {name:'Crowd Funding',             min:30, max:45, color:'#9e3a3a'},
+  {name:'Livret A',                  min:25, max:38, color:'#6a8a6a'},
+];
+
+function grade(p){
+  if(p>=90) return {g:'A+',c:'#0a5c38'};
+  if(p>=78) return {g:'A', c:'#1a6e4a'};
+  if(p>=65) return {g:'B', c:'#185090'};
+  if(p>=50) return {g:'C', c:'#8a5a00'};
+  if(p>=35) return {g:'D', c:'#8a3000'};
+  return           {g:'F', c:'#9b2a2a'};
 }
-
-function getVerdict(pct) {
-  if (pct >= 90) return 'Investissement exceptionnel — priorité absolue';
-  if (pct >= 78) return 'Excellent — structure solide, peu de failles';
-  if (pct >= 65) return 'Bon investissement — quelques axes à améliorer';
-  if (pct >= 50) return 'Passable — risques non totalement compensés';
-  if (pct >= 35) return 'Insuffisant — structure à retravailler';
+function verdict(p){
+  if(p>=90) return 'Investissement exceptionnel — priorité absolue';
+  if(p>=78) return 'Excellent — structure solide, peu de failles';
+  if(p>=65) return 'Bon investissement — quelques axes à améliorer';
+  if(p>=50) return 'Passable — risques non totalement compensés';
+  if(p>=35) return 'Insuffisant — structure à retravailler';
   return 'À éviter — trop de signaux négatifs';
 }
 
-function calcScore() {
-  let baseScore = 0, adderScore = 0, subScore = 0;
-  let allFilled = true;
-
-  Object.entries(CRITERIA).forEach(([id, cfg]) => {
-    const v = scores[id];
-    if (v === null) { allFilled = false; return; }
-    if (cfg.type === 'base')  baseScore  += v * cfg.w;
-    if (cfg.type === 'adder') adderScore += v * cfg.w;
-    if (cfg.type === 'sub')   subScore   += v * cfg.w; // NON=1 means no malus
+function calc(){
+  let total=0, n=0;
+  Object.entries(C).forEach(([id,cfg])=>{
+    const v=scores[id];
+    if(v===null) return;
+    n++;
+    total += v * cfg.w;
   });
-
-  // Sub: max is 3 (all NON). If OUI (val=0), it contributes 0 instead of 1 => malus of 1 pt each
-  const subMax = 3;
-  const total = baseScore + adderScore + subScore;
-
-  return { total, baseScore, adderScore, subScore, allFilled };
+  return {total, n};
 }
 
-function update() {
-  const { total, baseScore, adderScore, subScore, allFilled } = calcScore();
+function update(){
+  const {total,n} = calc();
+  const allDone = n === Object.keys(C).length;
+  document.getElementById('score-progress').textContent = n+' / 13';
 
-  // Metrics
-  document.getElementById('m-base').textContent    = (allFilled ? baseScore  : '--') + ' / 15';
-  document.getElementById('m-adders').textContent  = (allFilled ? adderScore : '--') + ' / 36';
-  // subScore is pts from NON answers; malus = 3 - subScore when filled
-  const malusVal = allFilled ? (3 - subScore) : '--';
-  document.getElementById('m-sub').textContent = (allFilled ? '-' + malusVal : '--') + ' / 3';
-
-  if (!allFilled) {
-    document.getElementById('score-num').innerHTML = '-- <span>/ 51 pts</span>';
-    document.getElementById('score-pct').textContent = '--%';
-    document.getElementById('score-verdict').textContent = 'Remplis tous les critères pour obtenir le score';
-    document.getElementById('score-bar').style.width = '0%';
-    document.getElementById('grade-badge').textContent = '--';
-    document.getElementById('grade-badge').style.background = 'rgba(255,255,255,.08)';
-    document.getElementById('grade-badge').style.color = 'var(--beige)';
-    return;
+  if(!allDone){
+    document.getElementById('score-pct').textContent='--%';
+    document.getElementById('score-verdict').textContent='Complète tous les critères pour obtenir ton score';
+    document.getElementById('score-bar').style.width=(n/13*25)+'%';
+    const b=document.getElementById('grade-badge');
+    b.textContent='--'; b.style.background='rgba(255,255,255,.07)'; b.style.color='var(--beige)'; b.style.borderColor='rgba(255,255,255,.12)';
+    renderBench(null); return;
   }
-
-  const pct = Math.round((total / MAX_TOTAL) * 100);
-  const grade = getGrade(pct);
-
-  document.getElementById('score-num').innerHTML = total + ' <span>/ 51 pts</span>';
-  document.getElementById('score-pct').textContent = pct + '%';
-  document.getElementById('score-verdict').textContent = getVerdict(pct);
-  document.getElementById('score-bar').style.width = pct + '%';
-
-  const badge = document.getElementById('grade-badge');
-  badge.textContent = grade.g;
-  badge.style.background = grade.color;
-  badge.style.color = '#fff';
-  badge.style.borderColor = 'rgba(255,255,255,.2)';
+  const pct = Math.round((total/MAX)*100);
+  const g = grade(pct);
+  document.getElementById('score-pct').textContent=pct+'%';
+  document.getElementById('score-verdict').textContent=verdict(pct);
+  document.getElementById('score-bar').style.width=pct+'%';
+  const b=document.getElementById('grade-badge');
+  b.textContent=g.g; b.style.background=g.c; b.style.color='#fff'; b.style.borderColor='rgba(255,255,255,.2)';
+  renderBench(pct);
 }
 
-function select(id, val, isSub) {
-  scores[id] = val;
-  document.querySelectorAll(`.opt[data-id="${id}"]`).forEach((btn, i) => {
-    btn.className = 'opt';
-    if (i === val) btn.classList.add(isSub ? 'sel-sub' + val : 'sel-' + val);
+function renderBench(userPct){
+  const grid=document.getElementById('bench-grid');
+  grid.innerHTML='';
+  // scale: 20% to 100%
+  const scale=(v)=>((v-20)/80)*100;
+  BENCHMARKS.forEach(b=>{
+    const g = grade(Math.round((b.min+b.max)/2));
+    const hl = userPct!==null && userPct >= b.min-4 && userPct <= b.max+4;
+    const row=document.createElement('div');
+    row.className='bench-row'+(hl?' hl':'');
+    const barL=scale(b.min), barW=scale(b.max)-scale(b.min);
+    const markerL = userPct!==null ? Math.min(100,Math.max(0,scale(userPct))) : null;
+    row.innerHTML=`
+      <div class="bench-name">${b.name}</div>
+      <div class="bench-bar-wrap">
+        <div class="bench-bar" style="left:${barL}%;width:${barW}%;background:${b.color};opacity:.55"></div>
+        <div class="bench-marker" id="bm-${b.name.replace(/\W/g,'')}" style="${markerL!==null?'display:block;left:'+markerL+'%':''}"></div>
+      </div>
+      <div class="bench-range">${b.min}–${b.max}%</div>
+      <div class="bench-grade" style="color:${g.c}">${b.grade||g.g}</div>
+    `;
+    grid.appendChild(row);
+  });
+}
+
+function sel(id, val, isSub){
+  scores[id]=val;
+  document.querySelectorAll(`.opt[data-id="${id}"]`).forEach((btn,i)=>{
+    btn.className='opt';
+    if(i===val) btn.classList.add(isSub?'sel-sub'+val:'sel-'+val);
   });
   update();
 }
 
-function resetAll() {
-  Object.keys(scores).forEach(k => scores[k] = null);
-  document.querySelectorAll('.opt').forEach(btn => btn.className = 'opt');
+function resetAll(){
+  Object.keys(scores).forEach(k=>scores[k]=null);
+  document.querySelectorAll('.opt').forEach(b=>b.className='opt');
   update();
 }
 
+renderBench(null);
 update();
 </script>
 </body>
